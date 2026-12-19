@@ -6,7 +6,8 @@
 #   version == v2 -> baseline AND feature == "diagnostics-v2"
 set -euo pipefail
 URL="${SMOKE_URL:?SMOKE_URL is required}"
-EXPECT_JSON="${SMOKE_EXPECT_JSON:-{\"status\":\"ok\"}}"
+EXPECT_JSON="${SMOKE_EXPECT_JSON:-}"
+if [ -z "$EXPECT_JSON" ]; then EXPECT_JSON='{"status":"ok"}'; fi
 TIMEOUT="${SMOKE_TIMEOUT:-5}"
 BODY="$(curl -fsS --max-time "$TIMEOUT" "$URL")" || { echo "smoke: HTTP fetch failed: $URL" >&2; exit 1; }
 SMOKE_URL="$URL" python3 - "$EXPECT_JSON" "$BODY" <<'PY'
