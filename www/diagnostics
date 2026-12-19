@@ -1,1 +1,1 @@
-{"status":"ok","version":"v2","feature":"diagnostics-v2","vc06":"base-drift-test","hardening":"two-required-checks","final":"status-proof"}
+{"status":"ok","version":"v2","feature":"diagnostics-v2","vc06":"base-drift-test","hardening":"two-required-checks","final":"status-proof","vc05f":"head-drift-final"}
