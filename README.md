@@ -9,3 +9,4 @@ by busybox `httpd` inside an OCI image built by our own CI.
 `www/diagnostics` is a JSON document served at `/diagnostics`:
 `{"status":"ok","version":"v1"}`. Changes must keep the `status: ok` baseline
 and declare their version-specific invariant.
+autopilot-pilot is verified end-to-end by autopilotd v2 (base_branch-hardened Merger + staging-deployer).
